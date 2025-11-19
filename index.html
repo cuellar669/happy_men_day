@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día del Hombre ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: linear-gradient(180deg, #e3f2fd 0%, #fff 100%);
+        }
+
+        /* Sección de Título */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero-section p {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            animation: fadeInUp 1.3s ease;
+        }
+
+        /* Contenedor de cada slide */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            position: relative;
+        }
+
+        .slide-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            max-width: 1400px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .slide-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Contenedor de imagen con ratita */
+        .image-box {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-image {
+            width: 450px;
+            height: 450px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            border: 8px solid white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder-img {
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Ratita decorativa */
+        .rat-decoration {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 3;
+        }
+
+        .rat-decoration img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rat-top-right {
+            top: -20px;
+            right: -20px;
+        }
+
+        .rat-bottom-left {
+            bottom: -20px;
+            left: -20px;
+        }
+
+        /* Nubecita de texto */
+        .text-bubble {
+            flex: 1;
+            position: relative;
+            padding: 40px 50px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Cola de la nube (pico que apunta a la imagen) */
+        .text-bubble::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 30px solid transparent;
+            border-bottom: 30px solid transparent;
+            border-right: 40px solid white;
+            filter: drop-shadow(-3px 0px 5px rgba(0, 0, 0, 0.1));
+        }
+
+        .text-bubble h2 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .text-bubble p {
+            font-size: 1.4rem;
+            color: #4a5568;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* Variantes de colores para las slides */
+        .slide-1 { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); }
+        .slide-2 { background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); }
+        .slide-3 { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); }
+        .slide-4 { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); }
+
+        /* Invertir orden en slides pares */
+        .slide-content.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .slide-content.reverse .text-bubble::before {
+            left: auto;
+            right: -30px;
+            border-right: none;
+            border-left: 40px solid white;
+        }
+
+        /* Sección Final con corazón */
+        .final-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .heart-container {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .heart {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: heartbeat 1.5s ease infinite;
+            z-index: 1;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 175px;
+            height: 280px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 175px 175px 0 0;
+        }
+
+        .heart::before {
+            left: 87.5px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .final-image {
+            position: relative;
+            z-index: 10;
+            border-radius: 50%;
+            overflow: hidden;
+            width: 350px;
+            height: 350px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            border: 8px solid white;
+        }
+
+        .final-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .final-text {
+            margin-top: 50px;
+            text-align: center;
+            color: white;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 40px 60px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .final-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .final-text p {
+            font-size: 1.6rem;
+            max-width: 700px;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            75% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .slide-content,
+            .slide-content.reverse {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .text-bubble::before,
+            .slide-content.reverse .text-bubble::before {
+                left: 50%;
+                right: auto;
+                top: -30px;
+                transform: translateX(-50%) rotate(90deg);
+            }
+
+            .main-image {
+                width: 350px;
+                height: 350px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1.5rem;
+            }
+
+            .text-bubble h2 {
+                font-size: 2rem;
+            }
+
+            .text-bubble p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sección Hero -->
+    <section class="hero-section">
+        <h1>¡Feliz Día del Hombre! 💙</h1>
+        <p>Para mi Amolchito  ✨</p>
+    </section>
+
+    <!-- Slide 1 -->
+    <section class="slide slide-1">
+        <div class="slide-content" id="slide1">
+            <div class="image-box">
+                <div class="main-image">
+                    <div class="placeholder-img">
+                        <img src="rat1.jpg" alt="">
+                    </div>
+                </div>
+                
+            </div>
+            <div class="text-bubble">
+                <h2>💙 Feliz dia amor</h2>
+                <p>Cada dia se lo mucho que te esfuerzas por seguir adelante, a pesar de todo , siempre tienes una sonrisa para mi y lo aprecio mucho</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2 (Invertido) -->
+    <section class="slide slide-2">
+        <div class="slide-content reverse" id="slide2">
+            <div class="image-box">
+                <div class="main-image">
+                    <div class="placeholder-img">
+                    <img src="mejordi.jpg" alt="">
+                    </div>
+                </div>
+                
+            </div>
+            <div class="text-bubble">
+                <h2>💜 Siempre sera un mejor dia</h2>
+                <p>Los malos tiempos siempre pasan, son duros al comienzo, pero no he visto a nadie mas como tu que pueda afrontarlos a pesar de sentirse devastado y estancado. Es parte de tu escencia, seguir con persistencia y voluntad aunque te duela y eso es hermoso en cada detalle insinificante que haces :3</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide slide-3">
+        <div class="slide-content" id="slide3">
+            <div class="image-box">
+                <div class="main-image">
+                    <div class="placeholder-img">
+                        <img src="erizo.jpg" alt="">
+                    </div>
+                </div>
+                
+            </div>
+            <div class="text-bubble">
+                <h2>🧡 Se que lo lograras</h2>
+                <p>Sin importar el tiempo o dificultades o indecisiones o frenos mentales, se que lograras salir adelante sin importar que, ya que tienes mucho potencial aunque no tengas la confianza, un dia veras lo lejos que llegaste, aunque sea lo minimo, siempre es mejor que nada y eso amo de ti.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4 (Invertido) -->
+    <section class="slide slide-4">
+        <div class="slide-content reverse" id="slide4">
+            <div class="image-box">
+                <div class="main-image">
+                    <div class="placeholder-img">
+                        <img src="descarga.jpeg" alt="">
+                    </div>
+                </div>
+                
+            </div>
+            <div class="text-bubble">
+                <h2>💚 Ya es hora</h2>
+                <p>Amorcito, es hora de que creas en ti como nunca y que tomes riesgos, retos y difcultades que te haran aprender mucho mas de la vida, no lo veas como tiempos oscuros o cansados, es parte de tu cambio y mejora como persona y desarrollo como hombre y emocionalmente te ayudara a entender cosas que nadie mas ve y tu vas mas alla sobre todo eso. </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Final con Corazón -->
+    <section class="final-section">
+        <div class="heart-container">
+            <div class="heart"></div>
+            <div class="final-image">
+                <div class="placeholder-img"><img src="us.jpg" alt=""></div>
+            </div>
+        </div>
+        <div class="final-text">
+            <h2>¡Te quiero mucho! ❤️</h2>
+            <p>Se que no eres el tipo de hombre que es cariñoso o romantico, pero se cuanto te esfuerzas por hacerme feliz con las pequeñas cosas de la vida, se cuanto te cuesta decirme como te sientes, se que es dificil estar conmigo ya que somos tan distintos en nuestra forma de demostrar cariño y querer recibir, pero a pesar de eso seguimos aqui porque es algo mas que demostrar nuestro orgullo, es saber que hay alguien mas que esta ahi, que sabe que nos duele y que nos hace feliz, disfrutar de las pequeñas cosas como tambien vivir nuevas aventuras. Te amo mucho mi amolchito, se que el hombre que estas destinado a ser. Un villano que no sabe como ser un heroe y eso es lo mas genuino que alguien puede tener.</p>
+        </div>
+    </section>
+
+    <script>
+        // Animación al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.3
+        });
+
+        // Observar todas las slides
+        document.querySelectorAll('.slide-content').forEach((slide) => {
+            observer.observe(slide);
+        });
+    </script>
+</body>
+</html>
